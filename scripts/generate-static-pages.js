@@ -34,6 +34,8 @@ const routes = [
   { path: '/populares', title: 'Mais Populares | eFuxico', description: 'Os conteúdos mais populares do eFuxico. O que todo mundo está lendo.', category: 'navegacao' },
   { path: '/felinos', title: '18 Espécies de Felinos ao Redor do Mundo | eFuxico', description: 'Conheça 18 espécies fascinantes de felinos selvagens ao redor do mundo, incluindo os que vivem no Brasil.', category: 'navegacao' },
   
+  { path: '/antes-e-depois-harmonizacao-facial-famosos', title: 'Harmonização Facial dos Famosos: Antes e Depois | eFuxico', description: 'Guia comparativo da harmonização facial: procedimentos, preços, riscos, duração e como identificar um resultado natural no antes e depois.', category: 'celebridades' },
+
   // Série Celebridades Antes e Depois (rotas conforme App.tsx)
   { path: '/xuxa-meneghel-antes-depois-maquiagem', title: 'Xuxa Meneghel Antes e Depois da Maquiagem | eFuxico', description: 'Veja a transformação incrível de Xuxa Meneghel antes e depois da maquiagem. Celebridades ao natural.', category: 'celebridades' },
   { path: '/sandy-cantora-antes-depois-maquiagem', title: 'Sandy Cantora Antes e Depois da Maquiagem | eFuxico', description: 'Confira Sandy antes e depois da maquiagem. A cantora brasileira ao natural.', category: 'celebridades' },
@@ -298,6 +300,7 @@ function generateStaticHTML(route, mainHtmlContent, scriptTag) {
           <h2>Séries Populares</h2>
           <h3>Celebridades Antes e Depois da Maquiagem</h3>
           <ul>
+            <li><a href="/antes-e-depois-harmonizacao-facial-famosos/">Harmonização Facial dos Famosos: Antes e Depois</a></li>
             <li><a href="/xuxa-meneghel-antes-depois-maquiagem/">Xuxa Meneghel</a></li>
             <li><a href="/sandy-cantora-antes-depois-maquiagem/">Sandy</a></li>
             <li><a href="/ludmilla-antes-depois-maquiagem/">Ludmilla</a></li>
