@@ -333,7 +333,7 @@ const HarmonizacaoFacialFamosos = () => {
                   </ul>
                 </div>
 
-                <SocialShare title={TITLE} />
+                <SocialShare url={URL} title={TITLE} />
                 <AuthorBio />
               </article>
             </div>

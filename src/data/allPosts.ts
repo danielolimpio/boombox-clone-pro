@@ -1,4 +1,5 @@
 import xuxaImage from "@/assets/celebs/xuxa-meneghel.jpeg";
+import harmonizacaoImage from "@/assets/harmonizacao/capa-harmonizacao-facial.jpg";
 import duploSentidoImage from "@/assets/duplo-sentido/duplo-01.jpg";
 import felinosImage from "@/assets/felinos/leopardo-nebuloso.jpg";
 import { lugaresProibidos } from "@/data/lugaresProibidos";
@@ -33,6 +34,25 @@ const hours = (n: number) => now - n * 60 * 60 * 1000;
 const days = (n: number) => now - n * 24 * 60 * 60 * 1000;
 
 export const allPosts: RealPost[] = [
+  {
+    title: "Harmonização Facial dos Famosos: Antes e Depois",
+    author: "Daniel Olimpio",
+    date: "agora mesmo",
+    views: "31,4K",
+    votes: "2,1K",
+    image: harmonizacaoImage,
+    category: "CELEBRIDADES",
+    categorySlug: "celebridades",
+    description:
+      "Guia comparativo da harmonização facial entre famosos: procedimentos, preços, duração, riscos e como identificar um resultado natural no antes e depois.",
+    reaction: "💉",
+    tags: ["celebridades", "beleza", "harmonização facial"],
+    link: "/antes-e-depois-harmonizacao-facial-famosos",
+    viewsNum: 31400,
+    votesNum: 2100,
+    publishedAt: minutes(1),
+    hotScore: 97,
+  },
   {
     title: "20 Segredos de Profissões que os Profissionais Nunca Contam",
     author: "Daniel Olimpio",
