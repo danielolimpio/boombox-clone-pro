@@ -15,6 +15,78 @@ const JulianaPaes = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#8 - Juliana Paes: Beleza Brasileira Exuberante",
+    "description": "Veja a transformação de Juliana Paes antes e depois da maquiagem. A atriz revela sua beleza brasileira e sensualidade natural.",
+    "image": `https://efuxico.com.br${julianaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/juliana-paes-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Juliana Paes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Juliana Paes nasceu em 26 de março de 1979, em Rio Bonito (RJ), e tem 46 anos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Juliana Paes já fez cirurgia plástica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Juliana já confirmou aplicações de botox e cuidados dermatológicos regulares, mas nega cirurgias estéticas de grande porte. Ela defende procedimentos discretos que preservem a expressão facial."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o segredo da pele de Juliana?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Limpeza dupla à noite, hidratante com ácido hialurônico, protetor solar diário e sessões periódicas de laser e microagulhamento. Ela também investe em máscaras hidratantes semanais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Juliana usa maquiagem no dia a dia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. No cotidiano ela prefere apenas hidratante com cor, blush cremoso e gloss labial. As makes mais elaboradas ficam reservadas a gravações, eventos e ensaios fotográficos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como Juliana mantém os cabelos cacheados?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ela adotou a transição capilar há alguns anos e defende a valorização dos cachos naturais. Usa cronograma capilar com hidratação, nutrição e reconstrução, além de finalizadores sem sulfato."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -25,6 +97,8 @@ const JulianaPaes = () => {
         <meta property="og:title" content="Juliana Paes Antes e Depois da Maquiagem - Beleza Brasileira | eFuxico" />
         <meta property="og:description" content="Veja a transformação de Juliana Paes antes e depois da maquiagem. A atriz revela sua beleza brasileira e sensualidade natural." />
         <meta property="og:url" content="https://efuxico.com.br/juliana-paes-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

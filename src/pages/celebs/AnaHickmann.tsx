@@ -15,6 +15,78 @@ const AnaHickmann = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#9 - Ana Hickmann: Elegância de Modelo",
+    "description": "Ana Hickmann antes e depois da maquiagem: a apresentadora e ex-modelo revela sua rotina de beleza, cuidados com a pele e transformação com make aos 44 anos.",
+    "image": `https://efuxico.com.br${anaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/ana-hickmann-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Ana Hickmann?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ana Hickmann nasceu em 1º de março de 1981, em Santa Cruz do Sul (RS), e tem 44 anos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é a altura de Ana Hickmann?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ana tem 1,86 m e ficou conhecida no início da carreira por ter as pernas proporcionalmente mais longas entre as modelos do mundo, feito registrado pelo Guinness Book."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é a rotina de skincare de Ana?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Limpeza pela manhã e à noite, sérum com vitamina C, hidratante leve, protetor solar diário e máscaras hidratantes semanais. Ela também faz tratamentos dermatológicos preventivos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ana Hickmann fez cirurgia plástica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ana já falou publicamente que faz apenas procedimentos discretos, como botox e preenchimentos pontuais, e nega cirurgias plásticas de grande porte no rosto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ana usa maquiagem fora do trabalho?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fora dos estúdios, ela prefere um visual clean: hidratante com cor, máscara para cílios e batom nude. A make pesada fica reservada para gravações e eventos."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -25,6 +97,8 @@ const AnaHickmann = () => {
         <meta property="og:title" content="Ana Hickmann Antes e Depois da Maquiagem | eFuxico" />
         <meta property="og:description" content="Ana Hickmann antes e depois da maquiagem: a apresentadora e ex-modelo revela sua rotina de beleza, cuidados com a pele e transformação com make aos 44 anos." />
         <meta property="og:url" content="https://efuxico.com.br/ana-hickmann-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

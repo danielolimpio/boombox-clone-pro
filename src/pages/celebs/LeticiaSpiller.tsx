@@ -15,6 +15,78 @@ const LeticiaSpiller = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#5 - Letícia Spiller: A Beleza que Desafia o Tempo",
+    "description": "Descubra a transformação de Letícia Spiller antes e depois da maquiagem. A atriz revela sua beleza atemporal e naturalidade aos 50 anos.",
+    "image": `https://efuxico.com.br${leticiaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/leticia-spiller-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Letícia Spiller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Letícia Spiller nasceu em 19 de junho de 1973, atualmente tem 51 anos. A atriz é frequentemente elogiada por sua aparência jovem e bem cuidada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Letícia Spiller fez cirurgia plástica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Letícia é discreta sobre procedimentos estéticos, mas já mencionou fazer tratamentos dermatológicos não invasivos. A atriz defende que cada pessoa deve fazer o que a faz sentir-se bem, mas sempre de forma equilibrada e consciente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o segredo da pele de Letícia Spiller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Letícia atribui sua pele impecável a uma rotina rigorosa de skincare que inclui limpeza diária, hidratação profunda, uso religioso de protetor solar, tratamentos dermatológicos regulares, alimentação saudável e exercícios físicos constantes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Letícia Spiller pratica exercícios físicos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim, Letícia é adepta de yoga e pilates há muitos anos. A atriz frequentemente compartilha fotos e vídeos praticando essas atividades, que ela credita como fundamentais para manter seu corpo tonificado e sua mente equilibrada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quais são os trabalhos mais famosos de Letícia Spiller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Letícia ficou famosa por papéis em novelas como \"Explode Coração\", \"Quatro por Quatro\", \"Pé na Jaca\" e \"Verão 90\". Ela também participou de diversos filmes e peças de teatro ao longo de sua carreira de mais de 30 anos."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -26,6 +98,8 @@ const LeticiaSpiller = () => {
         <meta property="og:title" content="Letícia Spiller Antes e Depois da Maquiagem - Beleza Atemporal | eFuxico" />
         <meta property="og:description" content="Descubra a transformação de Letícia Spiller antes e depois da maquiagem. A atriz revela sua beleza atemporal e naturalidade aos 50 anos." />
         <meta property="og:url" content="https://efuxico.com.br/leticia-spiller-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

@@ -15,6 +15,78 @@ const CarolinaFerraz = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#10 - Carolina Ferraz: Beleza Clássica",
+    "description": "Carolina Ferraz antes e depois da maquiagem: a atriz e apresentadora revela sua rotina de beleza, cuidados com a pele e envelhecimento com elegância aos 57 anos.",
+    "image": `https://efuxico.com.br${carolinaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/carolina-ferraz-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Carolina Ferraz?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Carolina Ferraz nasceu em 11 de setembro de 1968, no Rio de Janeiro, e tem 57 anos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Carolina Ferraz fez cirurgia plástica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ela sempre defendeu o envelhecimento natural e afirma não ter feito grandes cirurgias. Já falou abertamente sobre pequenos procedimentos estéticos, feitos de forma discreta."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o segredo da pele de Carolina?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Alimentação saudável, muita água, protetor solar diário, hidratação constante e sono adequado. Ela evita produtos agressivos e prefere fórmulas com ingredientes naturais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Carolina Ferraz apresenta algum programa atualmente?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Além da carreira de atriz, Carolina consolidou-se também como apresentadora de programas jornalísticos e de estilo de vida, com foco em gastronomia, bem-estar e temas femininos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o estilo de maquiagem preferido de Carolina?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ela prefere makes clássicas: pele iluminada, olhar suave e boca marcada em nude ou vermelho. Evita camadas pesadas de base e opta sempre por acabamentos luminosos."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -25,6 +97,8 @@ const CarolinaFerraz = () => {
         <meta property="og:title" content="Carolina Ferraz Antes e Depois da Maquiagem | eFuxico" />
         <meta property="og:description" content="Carolina Ferraz antes e depois da maquiagem: a atriz e apresentadora revela sua rotina de beleza, cuidados com a pele e envelhecimento com elegância aos 57 anos." />
         <meta property="og:url" content="https://efuxico.com.br/carolina-ferraz-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">
