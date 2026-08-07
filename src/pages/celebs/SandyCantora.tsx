@@ -15,6 +15,78 @@ const SandyCantora = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#2 - Sandy: A Transformação Elegante da Ex-Menina Prodígio",
+    "description": "Veja a transformação de Sandy antes e depois da maquiagem. A cantora revela sua beleza natural e elegância aos 40 anos.",
+    "image": `https://efuxico.com.br${sandyImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/sandy-cantora-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Sandy em 2025?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sandy nasceu em 28 de janeiro de 1983, completando 42 anos em 2025. A cantora celebra seu aniversário sempre com posts emocionantes nas redes sociais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sandy fez procedimentos estéticos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sandy nunca confirmou publicamente ter feito cirurgias plásticas. Ela é discreta sobre sua vida pessoal, mas compartilha sua rotina de cuidados com a pele, que inclui tratamentos dermatológicos e produtos de qualidade."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o segredo da pele perfeita de Sandy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sandy atribui sua pele saudável a uma rotina consistente de skincare, uso diário de protetor solar, limpeza de pele regular, hidratação intensiva e tratamentos dermatológicos preventivos. Ela também pratica yoga e mantém uma alimentação equilibrada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sandy usa maquiagem no dia a dia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No cotidiano, Sandy prefere um visual minimalista, usando apenas protetor solar, corretivo se necessário e gloss labial. Ela reserva maquiagens mais elaboradas para eventos, shows e compromissos profissionais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quais são as marcas de maquiagem favoritas de Sandy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Embora Sandy não divulgue marcas específicas frequentemente, ela já revelou preferir produtos veganos e cruelty-free. Sua maquiadora utiliza marcas profissionais de alta performance para shows e eventos."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -26,6 +98,8 @@ const SandyCantora = () => {
         <meta property="og:title" content="Sandy Antes e Depois da Maquiagem - Beleza Natural e Elegância | eFuxico" />
         <meta property="og:description" content="Veja a transformação de Sandy antes e depois da maquiagem. A cantora revela sua beleza natural e elegância aos 40 anos." />
         <meta property="og:url" content="https://efuxico.com.br/sandy-cantora-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

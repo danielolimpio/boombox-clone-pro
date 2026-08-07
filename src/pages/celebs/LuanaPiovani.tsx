@@ -15,6 +15,78 @@ const LuanaPiovani = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#4 - Luana Piovani: A Beleza Natural Sem Filtros",
+    "description": "Veja a transformação de Luana Piovani antes e depois da maquiagem. A atriz mostra sua beleza natural e autenticidade sem filtros.",
+    "image": `https://efuxico.com.br${luanaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/luana-piovani-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Luana Piovani?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Luana Piovani nasceu em 29 de agosto de 1976, atualmente tem 47 anos. A atriz é mãe de três filhos e vive em Portugal desde 2019."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Luana Piovani fez cirurgia plástica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Luana já admitiu publicamente ter feito diversos procedimentos estéticos ao longo dos anos, incluindo rinoplastia e aplicação de botox. A atriz é transparente sobre suas escolhas e também já reverteu alguns procedimentos que não a agradaram."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Por que Luana Piovani se mudou para Portugal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Luana se mudou para Portugal em 2019 junto com o ex-marido Pedro Scooby (antes da separação) buscando melhor qualidade de vida para a família e educação para os filhos. Após a separação, ela decidiu permanecer no país com as crianças."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é a rotina de skincare de Luana Piovani?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Luana compartilha que mantém uma rotina simples de skincare com limpeza, hidratação e protetor solar diário. Ela prioriza produtos naturais e tratamentos não invasivos, além de defender a aceitação natural do envelhecimento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Luana Piovani ainda atua?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Desde que se mudou para Portugal, Luana reduziu significativamente seus trabalhos como atriz, focando mais em projetos digitais, palestras e sua vida pessoal. Ela ocasionalmente participa de projetos especiais e mantém presença ativa nas redes sociais."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -26,6 +98,8 @@ const LuanaPiovani = () => {
         <meta property="og:title" content="Luana Piovani Antes e Depois da Maquiagem - Beleza Autêntica | eFuxico" />
         <meta property="og:description" content="Veja a transformação de Luana Piovani antes e depois da maquiagem. A atriz mostra sua beleza natural e autenticidade sem filtros." />
         <meta property="og:url" content="https://efuxico.com.br/luana-piovani-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

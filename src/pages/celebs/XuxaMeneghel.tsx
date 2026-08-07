@@ -15,6 +15,78 @@ const XuxaMeneghel = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#1 - Xuxa Meneghel: A Beleza Natural que Encanta Gerações",
+    "description": "Descubra a transformação incrível de Xuxa Meneghel antes e depois da maquiagem. Veja como a Rainha dos Baixinhos mantém sua beleza natural aos 60 anos.",
+    "image": `https://efuxico.com.br${xuxaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/xuxa-meneghel-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade real de Xuxa Meneghel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Xuxa nasceu em 27 de março de 1963, atualmente tem 60 anos. A apresentadora sempre foi aberta sobre sua idade e defende o envelhecimento natural com dignidade."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Xuxa fez alguma cirurgia plástica?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Xuxa sempre foi transparente sobre procedimentos estéticos. Ela já admitiu ter feito aplicações de botox e preenchimentos faciais, mas mantém um visual natural, evitando excessos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o segredo da pele de Xuxa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Xuxa atribui sua pele saudável a uma combinação de cuidados dermatológicos regulares, uso diário de protetor solar, hidratação constante, alimentação balanceada e sono adequado. Ela também pratica exercícios físicos regularmente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Xuxa usa maquiagem no dia a dia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No dia a dia, Xuxa prefere ficar sem maquiagem ou usar apenas produtos básicos como protetor solar com cor e gloss labial. Ela reserva makes mais elaboradas para gravações, eventos e compromissos profissionais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como Xuxa mantém seus cabelos loiros naturais?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Xuxa mantém seus cabelos loiros com colorações profissionais regulares e tratamentos capilares intensivos. Ela também usa produtos de alta qualidade e evita procedimentos químicos agressivos, priorizando a saúde dos fios."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -28,6 +100,8 @@ const XuxaMeneghel = () => {
         <meta property="og:title" content="Xuxa Meneghel Antes e Depois da Maquiagem - Transformação Natural | eFuxico" />
         <meta property="og:description" content="Descubra a transformação incrível de Xuxa Meneghel antes e depois da maquiagem. Veja como a Rainha dos Baixinhos mantém sua beleza natural aos 60 anos." />
         <meta property="og:url" content="https://efuxico.com.br/xuxa-meneghel-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

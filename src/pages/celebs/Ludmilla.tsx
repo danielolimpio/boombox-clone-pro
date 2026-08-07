@@ -15,6 +15,78 @@ const Ludmilla = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#3 - Ludmilla: A Diva que Celebra Sua Beleza Negra",
+    "description": "Descubra a transformação impressionante de Ludmilla antes e depois da maquiagem. A cantora mostra sua beleza natural e poder de transformação.",
+    "image": `https://efuxico.com.br${ludmillaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/ludmilla-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Ludmilla?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ludmilla nasceu em 24 de abril de 1995, atualmente tem 29 anos. A cantora começou sua carreira muito jovem e já conquistou inúmeros prêmios e reconhecimentos na música brasileira."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ludmilla fez harmonização facial?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ludmilla já admitiu publicamente ter feito procedimentos estéticos, incluindo harmonização facial. A cantora é transparente sobre suas escolhas e defende o direito de cada pessoa de fazer o que a faz sentir-se bem consigo mesma."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quais são os cuidados de Ludmilla com a pele negra?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ludmilla mantém uma rotina de skincare específica para pele negra, incluindo hidratação intensa com manteigas e óleos naturais, limpeza suave, esfoliação regular, uso de protetor solar específico para pele negra e tratamentos dermatológicos profissionais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quem é a maquiadora de Ludmilla?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ludmilla trabalha com diversos profissionais de maquiagem, mas sua maquiadora oficial é Bruna Tavares, que a acompanha em shows e eventos importantes. A profissional é especializada em maquiagem para peles negras."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ludmilla usa produtos de beleza específicos para pele negra?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim, Ludmilla prioriza marcas que desenvolvem produtos específicos para peles negras, incluindo bases em tons adequados, iluminadores que valorizam o undertone da pele negra e produtos que respeitam as características únicas dessa tonalidade de pele."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -26,6 +98,8 @@ const Ludmilla = () => {
         <meta property="og:title" content="Ludmilla Antes e Depois da Maquiagem - Transformação Poderosa | eFuxico" />
         <meta property="og:description" content="Descubra a transformação impressionante de Ludmilla antes e depois da maquiagem. A cantora mostra sua beleza natural e poder de transformação." />
         <meta property="og:url" content="https://efuxico.com.br/ludmilla-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

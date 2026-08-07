@@ -55,6 +55,18 @@ const ObjetoFuncaoPage = () => {
   const showTeaser = item.number === 12;
   const currentUrl = `https://efuxico.com.br/objeto-funcao/${item.slug}`;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: item.metaTitle,
+    description: item.metaDescription,
+    image: item.imageUrl.startsWith("http") ? item.imageUrl : `https://efuxico.com.br${item.imageUrl}`,
+    author: { "@type": "Person", name: "Daniel Olimpio", url: "https://efuxico.com.br/sobre" },
+    publisher: { "@type": "Organization", name: "eFuxico", logo: { "@type": "ImageObject", url: "https://efuxico.com.br/favicon.ico" } },
+    mainEntityOfPage: { "@type": "WebPage", "@id": currentUrl },
+    inLanguage: "pt-BR",
+  };
+
   return (
     <div className="min-h-screen bg-background">
             <Helmet>
@@ -66,6 +78,7 @@ const ObjetoFuncaoPage = () => {
         <meta property="og:description" content={item.metaDescription} />
         <meta property="og:url" content={`https://efuxico.com.br/objeto-funcao/${item.slug}`} />
         <meta property="og:image" content={item.imageUrl.startsWith("http") ? item.imageUrl : `https://efuxico.com.br${item.imageUrl}`} />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>
       <Header />
 

@@ -15,6 +15,78 @@ const GiovannaAntonelli = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#6 - Giovanna Antonelli: A Beleza Radiante que Inspira",
+    "description": "Veja a transformação de Giovanna Antonelli antes e depois da maquiagem. A atriz encanta com sua beleza radiante e natural.",
+    "image": `https://efuxico.com.br${giovannaImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/giovanna-antonelli-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Giovanna Antonelli?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Giovanna Antonelli nasceu em 18 de março de 1976, atualmente tem 48 anos. A atriz começou sua carreira ainda na adolescência e acumula mais de 30 anos de trabalho na televisão."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Giovanna Antonelli tem sua própria marca de cosméticos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim, Giovanna Antonelli lançou sua própria linha de cosméticos chamada \"Gioh\", que oferece produtos de beleza com foco em qualidade e naturalidade. A marca reflete a filosofia pessoal da atriz sobre beleza e cuidados com a pele."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é a rotina de exercícios de Giovanna Antonelli?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Giovanna mantém uma rotina intensa de exercícios que inclui musculação, pilates, surf e atividades ao ar livre. A atriz é conhecida por seu corpo tonificado e frequentemente compartilha treinos nas redes sociais, inspirando suas seguidoras."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Giovanna Antonelli fez procedimentos estéticos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Giovanna é discreta sobre procedimentos estéticos, mas já mencionou fazer tratamentos dermatológicos regulares e cuidados preventivos. A atriz defende uma abordagem equilibrada e natural em relação à estética."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quais foram os papéis mais marcantes de Giovanna Antonelli?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Giovanna ficou famosa por personagens inesquecíveis como Jade em \"O Clone\", Helô em \"Salve Jorge\", Lívia em \"Sete Vidas\" e Atena em \"A Regra do Jogo\". Ela é uma das atrizes mais versáteis da televisão brasileira."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -26,6 +98,8 @@ const GiovannaAntonelli = () => {
         <meta property="og:title" content="Giovanna Antonelli Antes e Depois da Maquiagem - Beleza Radiante | eFuxico" />
         <meta property="og:description" content="Veja a transformação de Giovanna Antonelli antes e depois da maquiagem. A atriz encanta com sua beleza radiante e natural." />
         <meta property="og:url" content="https://efuxico.com.br/giovanna-antonelli-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

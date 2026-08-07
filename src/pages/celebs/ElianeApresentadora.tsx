@@ -15,6 +15,78 @@ const ElianeApresentadora = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "#7 - Eliane: A Elegância Profissional da Apresentadora",
+    "description": "Descubra a transformação de Eliane antes e depois da maquiagem. A apresentadora revela elegância e profissionalismo em suas aparições.",
+    "image": `https://efuxico.com.br${elianeImage}`,
+    "author": {
+      "@type": "Person",
+      "name": "Daniel Olimpio",
+      "url": "https://efuxico.com.br/sobre"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "eFuxico",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://efuxico.com.br/favicon.ico"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://efuxico.com.br/eliane-apresentadora-antes-depois-maquiagem"
+    },
+    "inLanguage": "pt-BR"
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a idade de Eliane?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eliane nasceu em 14 de novembro de 1971, atualmente tem 53 anos. A apresentadora mantém uma aparência jovem e elegante que desafia sua idade cronológica."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é a formação profissional de Eliane?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eliane é formada em jornalismo e possui pós-graduação em comunicação. Ela construiu uma carreira sólida no jornalismo televisivo, tornando-se uma das apresentadoras mais respeitadas do país."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Eliane fez procedimentos estéticos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eliane é extremamente discreta sobre sua vida pessoal e procedimentos estéticos. A apresentadora prefere manter o foco em seu trabalho profissional e raramente comenta sobre temas relacionados à estética."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual é o estilo de maquiagem preferido de Eliane?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eliane prefere maquiagens clássicas e elegantes, com tons neutros e acabamento sofisticado. Seu estilo é caracterizado pela naturalidade profissional, adequada ao ambiente jornalístico onde atua."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Há quanto tempo Eliane trabalha na televisão?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eliane tem mais de 30 anos de carreira na televisão brasileira, tendo passado por diversas emissoras e apresentado diferentes programas jornalísticos. Sua experiência e profissionalismo são amplamente reconhecidos no meio."
+        }
+      }
+    ]
+  };
   return (
     <>
       <Helmet>
@@ -26,6 +98,8 @@ const ElianeApresentadora = () => {
         <meta property="og:title" content="Eliane Antes e Depois da Maquiagem - Elegância e Profissionalismo | eFuxico" />
         <meta property="og:description" content="Descubra a transformação de Eliane antes e depois da maquiagem. A apresentadora revela elegância e profissionalismo em suas aparições." />
         <meta property="og:url" content="https://efuxico.com.br/eliane-apresentadora-antes-depois-maquiagem" />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">
