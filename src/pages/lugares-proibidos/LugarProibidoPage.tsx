@@ -55,6 +55,18 @@ const LugarProibidoPage = () => {
   const showTeaser = lugar.number === 12;
   const currentUrl = `https://efuxico.com.br/lugar-proibido/${lugar.slug}`;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: lugar.metaTitle,
+    description: lugar.metaDescription,
+    image: lugar.imageUrl.startsWith("http") ? lugar.imageUrl : `https://efuxico.com.br${lugar.imageUrl}`,
+    author: { "@type": "Person", name: "Daniel Olimpio", url: "https://efuxico.com.br/sobre" },
+    publisher: { "@type": "Organization", name: "eFuxico", logo: { "@type": "ImageObject", url: "https://efuxico.com.br/favicon.ico" } },
+    mainEntityOfPage: { "@type": "WebPage", "@id": currentUrl },
+    inLanguage: "pt-BR",
+  };
+
   return (
     <div className="min-h-screen bg-background">
             <Helmet>
@@ -66,6 +78,7 @@ const LugarProibidoPage = () => {
         <meta property="og:description" content={lugar.metaDescription} />
         <meta property="og:url" content={`https://efuxico.com.br/lugar-proibido/${lugar.slug}`} />
         <meta property="og:image" content={lugar.imageUrl.startsWith("http") ? lugar.imageUrl : `https://efuxico.com.br${lugar.imageUrl}`} />
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       </Helmet>
       <Header />
 
