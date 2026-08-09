@@ -85,7 +85,7 @@ const FenomenoNaturalPage = () => {
       <main className="container mx-auto px-4 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <article className="lg:col-span-2">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
+            <div className="breadcrumb-premium mb-5">
               <Link to="/" className="hover:text-primary">Home</Link>
               <span>›</span>
               <span className="uppercase tracking-wide">Curiosidades</span>
@@ -113,7 +113,7 @@ const FenomenoNaturalPage = () => {
             <div className="mb-6">
               <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary transition-all duration-500"
+                  className="h-full bg-gradient-gold transition-all duration-500"
                   style={{ width: `${progress}%` }}
                   aria-label={`Progresso: ${item.number} de ${TOTAL}`}
                 />
@@ -134,14 +134,14 @@ const FenomenoNaturalPage = () => {
                 src={item.imageUrl}
                 alt={item.imageAlt}
                 loading="lazy"
-                className="w-full rounded-lg shadow-md object-cover max-h-[500px] animate-fade-in"
+                className="w-full frame-premium object-cover max-h-[500px] animate-fade-in"
               />
               <figcaption className="text-xs text-muted-foreground mt-2 text-center italic">
                 {item.imageAlt} • Fenômeno {item.number} de {TOTAL}
               </figcaption>
             </figure>
 
-            <div className="bg-muted/40 border-l-4 border-primary rounded-r-lg p-4 mb-6 space-y-2">
+            <div className="bg-muted/40 border-l-[3px] border-primary rounded-r-2xl p-4 mb-6 space-y-2">
               <p className="text-sm flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-primary shrink-0" />
                 <span><strong>Localização:</strong> {item.location}</span>
@@ -158,7 +158,7 @@ const FenomenoNaturalPage = () => {
               ))}
             </div>
 
-            <div className="bg-card border border-border rounded-lg p-4 mb-6 text-center">
+            <div className="card-premium p-4 mb-6 text-center">
               <p className="text-sm font-medium">
                 💬 Você já tinha ouvido falar desse fenômeno? Comente nas suas redes sociais!
               </p>
@@ -173,7 +173,7 @@ const FenomenoNaturalPage = () => {
             )}
 
             {showNewsletter && (
-              <div className="bg-primary/5 border border-primary/30 rounded-lg p-6 mb-6 text-center">
+              <div className="callout-premium p-6 mb-6 text-center">
                 <h3 className="text-lg font-bold mb-2">📩 Curtindo o artigo?</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Receba os próximos artigos virais do eFuxico diretamente no seu e-mail.
@@ -209,14 +209,14 @@ const FenomenoNaturalPage = () => {
               )}
 
               {next ? (
-                <Button asChild size="lg" className="gap-2 bg-primary hover:bg-primary/90 h-14 px-6 text-base font-semibold flex-1">
+                <Button asChild size="lg" className="gap-2 btn-gold h-14 px-6 text-base font-semibold flex-1">
                   <Link to={`/fenomeno-natural/${next.slug}`}>
                     Próximo
                     <ChevronRight className="h-5 w-5" />
                   </Link>
                 </Button>
               ) : (
-                <Button asChild size="lg" className="gap-2 bg-primary hover:bg-primary/90 h-14 px-6 text-base font-semibold flex-1">
+                <Button asChild size="lg" className="gap-2 btn-gold h-14 px-6 text-base font-semibold flex-1">
                   <Link to="/">
                     Voltar à Home
                     <ChevronRight className="h-5 w-5" />
@@ -231,21 +231,21 @@ const FenomenoNaturalPage = () => {
 
             {!next && (
               <section className="mt-10">
-                <h2 className="text-xl font-bold mb-4">Artigos Relacionados</h2>
+                <h2 className="section-title font-display text-2xl mb-6">Artigos Relacionados</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Link to="/objeto-funcao/furo-tampa-caneta-bic-funcao-secreta" className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to="/objeto-funcao/furo-tampa-caneta-bic-funcao-secreta" className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">CURIOSIDADES</p>
                     <p className="font-semibold text-sm">20 Objetos Cotidianos com Funções Secretas</p>
                   </Link>
-                  <Link to="/lugar-proibido/ilha-da-queimada-grande-cobras-brasil" className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to="/lugar-proibido/ilha-da-queimada-grande-cobras-brasil" className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">CURIOSIDADES</p>
                     <p className="font-semibold text-sm">20 Lugares Proibidos que Você Nunca Poderá Visitar</p>
                   </Link>
-                  <Link to="/leopardo-nebuloso-felino-florestas-asiaticas" className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to="/leopardo-nebuloso-felino-florestas-asiaticas" className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">ANIMAIS</p>
                     <p className="font-semibold text-sm">18 Espécies de Felinos ao Redor do Mundo</p>
                   </Link>
-                  <Link to={`/fenomeno-natural/${fenomenosNaturais[0].slug}`} className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to={`/fenomeno-natural/${fenomenosNaturais[0].slug}`} className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">CURIOSIDADES</p>
                     <p className="font-semibold text-sm">Reler do início: 15 Fenômenos Naturais Impossíveis</p>
                   </Link>

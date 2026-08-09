@@ -22,8 +22,8 @@ const Hot = () => {
       <Header />
 
       <main className="container mx-auto px-4 py-6 md:py-8">
-        <h1 className="text-3xl md:text-4xl font-extrabold mb-2">Hot 🔥</h1>
-        <p className="text-muted-foreground mb-6 md:mb-8">Os artigos mais quentes do momento</p>
+        <h1 className="font-display text-4xl md:text-5xl font-black tracking-tight mb-3">Hot 🔥</h1>
+        <p className="text-muted-foreground mb-6 md:mb-8 text-base md:text-lg max-w-2xl">Os artigos mais quentes do momento</p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           <div className="lg:col-span-2">

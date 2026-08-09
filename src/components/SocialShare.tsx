@@ -19,30 +19,31 @@ const SocialShare = ({ url, title }: SocialShareProps) => {
   };
 
   return (
-    <div className="mt-8 pt-6 border-t border-border">
+    <div className="mt-8 pt-6">
+      <div className="rule-gold mb-5 opacity-60" />
       <div className="flex items-center gap-2 mb-4">
-        <Share2 className="h-4 w-4 text-muted-foreground" />
-        <span className="text-sm font-medium text-muted-foreground">Compartilhar este grupo:</span>
+        <Share2 className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} />
+        <span className="eyebrow">Compartilhe este artigo</span>
       </div>
-      <div className="flex gap-3 flex-wrap">
-        <Button variant="outline" size="sm" asChild>
+      <div className="flex gap-2.5 flex-wrap">
+        <Button variant="outline" size="sm" className="rounded-full hairline hover:border-primary/50 hover:text-primary" asChild>
           <a href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
         </Button>
-        <Button variant="outline" size="sm" asChild>
+        <Button variant="outline" size="sm" className="rounded-full hairline hover:border-primary/50 hover:text-primary" asChild>
           <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer">
-            <Facebook className="h-4 w-4 mr-1" />
+            <Facebook className="h-3.5 w-3.5 mr-1.5" strokeWidth={1.75} />
             Facebook
           </a>
         </Button>
-        <Button variant="outline" size="sm" asChild>
+        <Button variant="outline" size="sm" className="rounded-full hairline hover:border-primary/50 hover:text-primary" asChild>
           <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer">
-            <XIcon className="h-4 w-4 mr-1" />
+            <XIcon className="h-3.5 w-3.5 mr-1.5" strokeWidth={1.75} />
             Twitter
           </a>
         </Button>
-        <Button variant="outline" size="sm" asChild>
+        <Button variant="outline" size="sm" className="rounded-full hairline hover:border-primary/50 hover:text-primary" asChild>
           <a href={shareLinks.pinterest} target="_blank" rel="noopener noreferrer">
             Pinterest
           </a>
