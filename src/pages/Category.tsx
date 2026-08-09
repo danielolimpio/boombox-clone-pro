@@ -43,7 +43,7 @@ const Category = () => {
                 ))}
               </div>
             ) : (
-              <div className="bg-card border rounded-lg p-8 text-center">
+              <div className="card-premium p-8 text-center">
                 <p className="text-lg font-semibold mb-2">
                   Nenhum artigo publicado nesta categoria ainda.
                 </p>

@@ -85,7 +85,7 @@ const SegredoProfissaoPage = () => {
       <main className="container mx-auto px-4 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <article className="lg:col-span-2">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
+            <div className="breadcrumb-premium mb-5">
               <Link to="/" className="hover:text-primary">Home</Link>
               <span>›</span>
               <span className="uppercase tracking-wide">Mercado de Trabalho</span>
@@ -117,7 +117,7 @@ const SegredoProfissaoPage = () => {
             <div className="mb-6">
               <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-primary transition-all duration-500"
+                  className="h-full bg-gradient-gold transition-all duration-500"
                   style={{ width: `${progress}%` }}
                   aria-label={`Progresso: ${item.number} de ${TOTAL}`}
                 />
@@ -138,14 +138,14 @@ const SegredoProfissaoPage = () => {
                 src={item.imageUrl}
                 alt={item.imageAlt}
                 loading="lazy"
-                className="w-full rounded-lg shadow-md object-cover aspect-video animate-fade-in"
+                className="w-full frame-premium object-cover aspect-video animate-fade-in"
               />
               <figcaption className="text-xs text-muted-foreground mt-2 text-center italic">
                 {item.imageAlt} • Segredo {item.number} de {TOTAL}
               </figcaption>
             </figure>
 
-            <div className="bg-muted/40 border-l-4 border-primary rounded-r-lg p-4 mb-6 space-y-2">
+            <div className="bg-muted/40 border-l-[3px] border-primary rounded-r-2xl p-4 mb-6 space-y-2">
               <p className="text-sm flex items-start gap-2">
                 <Briefcase className="h-4 w-4 mt-0.5 text-primary shrink-0" />
                 <span><strong>Profissão:</strong> {item.profession}</span>
@@ -166,7 +166,7 @@ const SegredoProfissaoPage = () => {
               ))}
             </div>
 
-            <div className="bg-primary/5 border border-primary/30 rounded-lg p-4 mb-6 flex items-start gap-3">
+            <div className="callout-premium p-4 mb-6 flex items-start gap-3">
               <Lightbulb className="h-5 w-5 mt-0.5 text-primary shrink-0" />
               <div>
                 <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Lição aprendida</p>
@@ -174,7 +174,7 @@ const SegredoProfissaoPage = () => {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-lg p-4 mb-6 text-center">
+            <div className="card-premium p-4 mb-6 text-center">
               <p className="text-sm font-medium">
                 💬 Você trabalha nessa profissão? Compartilhe esse segredo com quem precisa saber!
               </p>
@@ -189,7 +189,7 @@ const SegredoProfissaoPage = () => {
             )}
 
             {showNewsletter && (
-              <div className="bg-primary/5 border border-primary/30 rounded-lg p-6 mb-6 text-center">
+              <div className="callout-premium p-6 mb-6 text-center">
                 <h3 className="text-lg font-bold mb-2">📩 Curtindo os segredos das profissões?</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Receba os próximos artigos virais do eFuxico diretamente no seu e-mail.
@@ -225,14 +225,14 @@ const SegredoProfissaoPage = () => {
               )}
 
               {next ? (
-                <Button asChild size="lg" className="gap-2 bg-primary hover:bg-primary/90 h-14 px-6 text-base font-semibold flex-1">
+                <Button asChild size="lg" className="gap-2 btn-gold h-14 px-6 text-base font-semibold flex-1">
                   <Link to={`/segredo-profissao/${next.slug}`}>
                     Próximo
                     <ChevronRight className="h-5 w-5" />
                   </Link>
                 </Button>
               ) : (
-                <Button asChild size="lg" className="gap-2 bg-primary hover:bg-primary/90 h-14 px-6 text-base font-semibold flex-1">
+                <Button asChild size="lg" className="gap-2 btn-gold h-14 px-6 text-base font-semibold flex-1">
                   <Link to="/">
                     Voltar à Home
                     <ChevronRight className="h-5 w-5" />
@@ -247,21 +247,21 @@ const SegredoProfissaoPage = () => {
 
             {!next && (
               <section className="mt-10">
-                <h2 className="text-xl font-bold mb-4">Artigos Relacionados</h2>
+                <h2 className="section-title font-display text-2xl mb-6">Artigos Relacionados</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Link to="/teste-personalidade/teste-de-rorschach-manchas-tinta-personalidade" className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to="/teste-personalidade/teste-de-rorschach-manchas-tinta-personalidade" className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">CURIOSIDADES</p>
                     <p className="font-semibold text-sm">15 Testes de Personalidade que Revelam Quem Você É</p>
                   </Link>
-                  <Link to="/erro-historico/torre-de-pisa-erro-fundacao-arquitetura" className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to="/erro-historico/torre-de-pisa-erro-fundacao-arquitetura" className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">CURIOSIDADES</p>
                     <p className="font-semibold text-sm">10 Erros Históricos que Mudaram o Mundo</p>
                   </Link>
-                  <Link to="/objeto-funcao/furo-tampa-caneta-bic-funcao-secreta" className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to="/objeto-funcao/furo-tampa-caneta-bic-funcao-secreta" className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">CURIOSIDADES</p>
                     <p className="font-semibold text-sm">20 Objetos Cotidianos com Funções Secretas</p>
                   </Link>
-                  <Link to={`/segredo-profissao/${segredosProfissoes[0].slug}`} className="block p-4 border border-border rounded-lg hover:bg-muted transition">
+                  <Link to={`/segredo-profissao/${segredosProfissoes[0].slug}`} className="block p-4 card-premium card-premium-hover">
                     <p className="text-xs text-primary font-semibold mb-1">MERCADO DE TRABALHO</p>
                     <p className="font-semibold text-sm">Reler do início: 20 Segredos de Profissões</p>
                   </Link>
