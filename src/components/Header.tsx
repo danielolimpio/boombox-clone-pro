@@ -42,9 +42,9 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="bg-primary text-primary-foreground">
+      <div className="bg-gradient-gold text-primary-foreground shadow-premium relative">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16 gap-2">
+          <div className="flex items-center justify-between h-16 md:h-[4.5rem] gap-2">
             <div className="flex items-center gap-2 sm:gap-4 min-w-0">
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                 <SheetTrigger asChild>
@@ -52,29 +52,30 @@ const Header = () => {
                     <Menu className="h-5 w-5" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="w-[280px] sm:w-[320px]">
+                <SheetContent side="left" className="w-[280px] sm:w-[320px] bg-gradient-surface">
                   <SheetHeader>
-                    <SheetTitle>Menu</SheetTitle>
+                    <SheetTitle className="font-display text-xl">Menu</SheetTitle>
                   </SheetHeader>
+                  <div className="rule-gold mt-3" />
                   <nav className="flex flex-col gap-1 mt-6">
                     {navLinks.map((l) => (
                       <Link
                         key={l.to}
                         to={l.to}
                         onClick={() => setMobileOpen(false)}
-                        className="px-3 py-2 rounded-md text-base font-semibold hover:bg-muted"
+                        className="px-3 py-2.5 rounded-xl text-base font-semibold transition-colors hover:bg-primary/10 hover:text-primary"
                       >
                         {l.label}
                       </Link>
                     ))}
-                    <div className="h-px bg-border my-3" />
-                    <p className="px-3 text-xs uppercase text-muted-foreground mb-1">Categorias</p>
+                    <div className="divider-dots my-4" />
+                    <p className="px-3 eyebrow mb-2">Categorias</p>
                     {categories.map((cat) => (
                       <Link
                         key={cat}
                         to={`/categoria/${cat.toLowerCase().replace(/ /g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '')}`}
                         onClick={() => setMobileOpen(false)}
-                        className="px-3 py-2 rounded-md text-sm hover:bg-muted"
+                        className="px-3 py-2 rounded-xl text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                       >
                         {cat}
                       </Link>
@@ -82,14 +83,18 @@ const Header = () => {
                   </nav>
                 </SheetContent>
               </Sheet>
-              <Link to="/" className="flex items-center gap-2 hover:opacity-80 min-w-0">
+              <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-85 min-w-0">
                 <img src={logoEfuxico} alt="eFuxico" className="h-10 sm:h-12 lg:h-14" />
               </Link>
             </div>
 
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
               {navLinks.map((l) => (
-                <Link key={l.to} to={l.to} className="hover:opacity-80 text-base xl:text-lg font-bold">
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="relative px-3 py-2 rounded-full text-sm xl:text-base font-semibold tracking-tight transition-all hover:bg-primary-foreground/10"
+                >
                   {l.label}
                 </Link>
               ))}
@@ -118,25 +123,26 @@ const Header = () => {
                   </a>
                 </Button>
               </div>
-              <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}>
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary-foreground/15" onClick={toggleTheme} aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}>
                 {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </Button>
-              <Button variant="ghost" size="icon" aria-label="Buscar">
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary-foreground/15" aria-label="Buscar">
                 <Search className="h-5 w-5" />
               </Button>
             </div>
           </div>
         </div>
+        <div className="h-px w-full bg-[hsl(30_20%_8%/0.18)]" />
       </div>
 
-      <div className="bg-background border-b overflow-x-auto">
+      <div className="surface-glass overflow-x-auto">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-start md:justify-center gap-4 sm:gap-6 md:gap-8 h-12 md:h-14 text-sm md:text-base whitespace-nowrap">
+          <div className="flex items-center justify-start md:justify-center gap-5 sm:gap-7 md:gap-9 h-12 md:h-14 text-[0.8rem] md:text-sm whitespace-nowrap">
             {categories.map((cat) => (
               <Link
                 key={cat}
                 to={`/categoria/${cat.toLowerCase().replace(/ /g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '')}`}
-                className="text-muted-foreground hover:text-foreground transition-colors font-bold"
+                className="link-underline text-muted-foreground hover:text-foreground transition-colors font-semibold uppercase tracking-[0.14em]"
               >
                 {cat}
               </Link>
