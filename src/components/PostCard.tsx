@@ -35,8 +35,8 @@ const PostCard = ({
   priority = false,
 }: PostCardProps) => {
   const CardContent = (
-    <article className={`group cursor-pointer ${large ? "col-span-2 row-span-2" : ""}`}>
-      <div className="relative overflow-hidden rounded-lg mb-3">
+    <article className={`group cursor-pointer card-premium card-premium-hover h-full flex flex-col ${large ? "col-span-2 row-span-2" : ""}`}>
+      <div className="relative overflow-hidden">
         <img
           src={image}
           alt={title}
@@ -44,47 +44,53 @@ const PostCard = ({
           height={large ? 450 : 300}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           style={{ aspectRatio: large ? "16/9" : "4/3" }}
         />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundImage: "var(--gradient-veil)" }}
+        />
         {reaction && (
-          <div className="absolute top-3 left-3 bg-background rounded-full p-2 text-2xl">
+          <div className="absolute top-3 left-3 rounded-full p-2 text-2xl bg-background/85 backdrop-blur shadow-premium">
             {reaction}
           </div>
         )}
         <div className="absolute bottom-3 left-3 flex gap-2">
-          <Badge className="bg-foreground text-background hover:bg-foreground/90">
-            {category}
-          </Badge>
+          <span className="badge-premium badge-gold">{category}</span>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+      <div className="flex flex-1 flex-col gap-2.5 p-4 md:p-5">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
-            <Eye className="h-4 w-4" />
+            <Eye className="h-3.5 w-3.5 text-primary/70" strokeWidth={1.75} />
             {views}
           </span>
           <span className="flex items-center gap-1">
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-3.5 w-3.5 text-primary/70" strokeWidth={1.75} />
             {votes}
           </span>
           <span className="flex items-center gap-1">
-            <ArrowDown className="h-4 w-4" />
+            <ArrowDown className="h-3.5 w-3.5 text-muted-foreground/60" strokeWidth={1.75} />
           </span>
         </div>
 
-        <h3 className={`font-bold group-hover:text-primary transition-colors ${large ? "text-2xl" : "text-lg"}`}>
+        <h3 className={`font-display font-bold leading-snug transition-colors group-hover:text-primary ${large ? "text-xl md:text-2xl" : "text-lg"}`}>
           {title}
         </h3>
 
         {description && (
-          <p className="text-sm text-muted-foreground line-clamp-2">{description}</p>
+          <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{description}</p>
         )}
 
-        <p className="text-sm text-muted-foreground">
-          por <span className="text-foreground">{author}</span> • {date}
-        </p>
+        <div className="mt-auto pt-3">
+          <div className="rule-gold mb-3 opacity-60" />
+          <p className="text-xs text-muted-foreground">
+            por <span className="text-foreground font-semibold">{author}</span> • {date}
+          </p>
+        </div>
       </div>
       
       {showAuthor && <AuthorBio />}
@@ -92,7 +98,7 @@ const PostCard = ({
   );
 
   if (link) {
-    return <Link to={link}>{CardContent}</Link>;
+    return <Link to={link} className="block h-full">{CardContent}</Link>;
   }
 
   return CardContent;
