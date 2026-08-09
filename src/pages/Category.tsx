@@ -25,11 +25,14 @@ const Category = () => {
       <Header />
 
       <main className="container mx-auto px-4 py-6">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-3">
+        <div className="card-premium mb-8 p-6 md:p-9">
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-gold" />
+          <p className="eyebrow mb-2">Categoria</p>
+          <h1 className="font-display text-4xl md:text-5xl font-black tracking-tight mb-3">
             {meta?.name || "Categoria"}
           </h1>
-          <p className="text-base md:text-lg text-muted-foreground">
+          <div className="rule-gold-solid w-14 mb-4" />
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
             {meta?.description || ""}
           </p>
         </div>
